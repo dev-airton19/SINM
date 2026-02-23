@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SINM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-layout">
+
+    <aside class="sidebar bg-primary text-white flex-col">
+        <div class="sidebar-header p-md border-b-subtle">
+            <div class="logo text-xl font-bold flex-center gap-sm">
+                <i class="ph ph-buildings"></i> SINM
+            </div>
+        </div>
+        <nav class="sidebar-nav p-sm flex-1 flex-col gap-xs">
+            <a href="#" class="nav-item active" data-target="visao-geral"><i class="ph ph-squares-four"></i> Visão Geral</a>
+            <a href="#" class="nav-item" data-target="programas"><i class="ph ph-folder-open"></i> Programas Federais</a>
+            <a href="#" class="nav-item" data-target="pendencias"><i class="ph ph-warning-circle"></i> Pendências</a>
+            <a href="#" class="nav-item" data-target="alertas"><i class="ph ph-bell-ringing"></i> Alertas</a>
+            <a href="#" class="nav-item" data-target="benchmarking"><i class="ph ph-chart-line-up"></i> Benchmarking</a>
+        </nav>
+        <div class="sidebar-footer p-md border-t-subtle text-sm text-gray-light">
+            <p>Versão 1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content bg-light flex-col">
+        <header class="topbar bg-white px-lg py-md shadow-sm flex-between align-center">
+            <div>
+                <h2 class="text-lg font-bold text-dark">Prefeitura Municipal de Ribeirão Preto</h2>
+                <p class="text-sm text-gray">São Paulo (SP)</p>
+            </div>
+            <div class="header-controls flex gap-md align-center">
+                <select class="input-control input-sm">
+                    <option>Todas as Secretarias</option>
+                    <option>Educação</option>
+                    <option>Saúde</option>
+                    <option>Assistência Social</option>
+                </select>
+                <select class="input-control input-sm bg-gray-light border-none font-medium">
+                    <option>Visão: Secretário</option>
+                    <option>Visão: Equipe Técnica</option>
+                </select>
+                <div class="avatar bg-primary text-white flex-center radius-full" style="width: 40px; height: 40px;">
+                    JS
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area p-lg flex-1 overflow-y-auto" id="app-content">
+            
+            <section id="visao-geral" class="tab-pane active">
+                <h3 class="text-xl font-semibold mb-md">Visão Geral Estratégica</h3>
+                
+                <div class="grid-4 gap-md mb-lg" id="kpi-container">
+                    </div>
+
+                <div class="grid-12 gap-md">
+                    <div class="card bg-white p-md radius-md shadow-sm col-span-8">
+                        <h4 class="text-md font-medium mb-md text-dark">Evolução de Repasses (Ano Atual)</h4>
+                        <canvas id="barChart" height="100"></canvas>
+                    </div>
+                    <div class="card bg-white p-md radius-md shadow-sm col-span-4">
+                        <h4 class="text-md font-medium mb-md text-dark">Distribuição por Área</h4>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="card bg-white p-md radius-md shadow-sm col-span-12">
+                        <h4 class="text-md font-medium mb-md text-dark">Projeção de Verbas Pendentes</h4>
+                        <canvas id="lineChart" height="80"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="programas" class="tab-pane hidden">
+                <div class="flex-between align-center mb-md">
+                    <h3 class="text-xl font-semibold">Programas Federais</h3>
+                    <div class="flex gap-sm">
+                        <select id="filter-status" class="input-control input-sm">
+                            <option value="all">Todos os Status</option>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Recebido">Recebido</option>
+                            <option value="Pendente">Pendente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card bg-white radius-md shadow-sm overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-light text-sm text-dark border-b">
+                            <tr>
+                                <th class="p-md font-medium">Programa</th>
+                                <th class="p-md font-medium">Ministério</th>
+                                <th class="p-md font-medium">Valor Estimado</th>
+                                <th class="p-md font-medium">Status</th>
+                                <th class="p-md font-medium text-right">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="programas-tbody" class="text-sm">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="pendencias" class="tab-pane hidden">
+                <h3 class="text-xl font-semibold mb-md">Pendências e Irregularidades</h3>
+                <div class="grid-1 gap-sm" id="pendencias-container">
+                    </div>
+            </section>
+
+            <section id="alertas" class="tab-pane hidden">
+                <h3 class="text-xl font-semibold mb-md">Central de Alertas</h3>
+                <div class="grid-3 gap-md" id="alertas-container">
+                    </div>
+            </section>
+
+            <section id="benchmarking" class="tab-pane hidden">
+                <h3 class="text-xl font-semibold mb-md">Benchmarking Regional</h3>
+                <p class="text-gray mb-md">Comparativo de captação de recursos federais per capita com municípios limítrofes.</p>
+                <div class="card bg-white p-lg radius-md shadow-sm">
+                    <canvas id="benchmarkingChart" height="120"></canvas>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

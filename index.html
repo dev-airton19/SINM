@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINM - Sistema de Inteligência Municipal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-light flex-center min-h-screen">
+
+    <main class="login-container shadow-lg bg-white radius-lg p-xl w-full max-w-md">
+        <div class="text-center mb-lg">
+            <div class="logo text-primary text-2xl font-bold flex-center gap-sm mb-sm">
+                <i class="ph ph-buildings"></i> SINM
+            </div>
+            <h1 class="text-xl text-dark font-semibold">Inteligência Estratégica para Municípios</h1>
+            <p class="text-gray text-sm mt-xs">Acesse o painel do seu município para visão de repasses, alertas e programas.</p>
+        </div>
+
+        <form id="login-form" class="flex-col gap-md">
+            <div class="input-group">
+                <label for="regiao">Região</label>
+                <select id="regiao" class="input-control">
+                    <option value="">Selecione a Região</option>
+                    <option value="sudeste">Sudeste</option>
+                    <option value="nordeste">Nordeste</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="estado">Estado</label>
+                <select id="estado" class="input-control">
+                    <option value="">Selecione o Estado</option>
+                    <option value="sp">São Paulo</option>
+                    <option value="mg">Minas Gerais</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="municipio">Município ou CNPJ</label>
+                <input type="text" id="municipio" class="input-control" placeholder="Ex: Ribeirão Preto ou 00.000.000/0001-00" value="Ribeirão Preto">
+            </div>
+
+            <button type="button" onclick="window.location.href='dashboard.html'" class="btn btn-primary w-full mt-sm">
+                Entrar no Dashboard <i class="ph ph-arrow-right"></i>
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>
